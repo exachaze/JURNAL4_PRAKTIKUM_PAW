@@ -35,7 +35,22 @@
 
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
             
-            {{-- TODO 7b: Tambahkan tombol Export CSV yang mengarah ke route('assignments.export-csv', $assignment) --}}
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+    <div class="card" style="margin-bottom: 0; padding: 1rem 1.25rem;">
+        <div style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 0.25rem;">Total Mahasiswa</div>
+        <div style="font-size: 1.5rem; font-weight: 700; color: var(--text-main);">{{ $students->count() }}</div>
+    </div>
+
+    <div class="card" style="margin-bottom: 0; padding: 1rem 1.25rem;">
+        <div style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 0.25rem;">Sudah Mengumpulkan</div>
+        <div style="font-size: 1.5rem; font-weight: 700; color: #059669;">{{ $submissions->count() }}</div>
+    </div>
+
+    <div class="card" style="margin-bottom: 0; padding: 1rem 1.25rem;">
+        <div style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 0.25rem;">Rata-rata Nilai</div>
+        <div style="font-size: 1.5rem; font-weight: 700; color: var(--tel-red);">{{ $averageScore !== null ? $averageScore : '-' }}</div>
+    </div>
+</div>
 
             <a href="{{ route('assignments.edit', $assignment->id) }}" class="btn btn-secondary btn-sm">
                 Edit Tugas
@@ -50,7 +65,9 @@
 </div>
 
 <!-- Statistik Pengumpulan & Nilai -->
-{{-- TODO 7a: Tampilkan kartu ringkasan Total Mahasiswa, Jumlah Mengumpulkan, dan Rata-rata Nilai --}}
+<a href="{{ route('assignments.export-csv', $assignment) }}" class="btn btn-primary btn-sm">
+                Export CSV
+            </a>
 
 <!-- Daftar Pengumpulan Mahasiswa -->
 <div class="card">

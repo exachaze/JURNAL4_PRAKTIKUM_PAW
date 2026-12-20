@@ -37,12 +37,26 @@
                 >
             </div>
             
-            {{-- TODO 6: Tambahkan dropdown filter Semester dan dropdown Urutkan (Sort) di sini --}}
+            <select name="semester" class="form-control" style="width: auto; min-width: 170px;">
+                <option value="">Semua Semester</option>
+                @foreach($semesters as $sem)
+                    <option value="{{ $sem }}" {{ request('semester') === $sem ? 'selected' : '' }}>
+                        {{ $sem }}
+                    </option>
+                @endforeach
+            </select>
+
+            <select name="sort" class="form-control" style="width: auto; min-width: 170px;">
+                <option value="nama_asc" {{ request('sort') === 'nama_asc' ? 'selected' : '' }}>Urutkan: Nama (A - Z)</option>
+                <option value="nama_desc" {{ request('sort') === 'nama_desc' ? 'selected' : '' }}>Urutkan: Nama (Z - A)</option>
+                <option value="sks_desc" {{ request('sort') === 'sks_desc' ? 'selected' : '' }}>SKS (Terbanyak)</option>
+                <option value="sks_asc" {{ request('sort') === 'sks_asc' ? 'selected' : '' }}>SKS (Terkecil)</option>
+            </select>
             
             <button type="submit" class="btn btn-secondary">
                 Filter &amp; Cari
             </button>
-            @if(request('search'))
+            @if(request('search') || request('semester') || request('sort'))
                 <a href="{{ route('courses.index') }}" class="btn btn-secondary" style="color: var(--slate-500);">
                     Reset
                 </a>
